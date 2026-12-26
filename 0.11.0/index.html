@@ -1,0 +1,106 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Что нового • Draw Steel 0.11.0</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111418;color:#f4efe6;font:16px/1.5 system-ui,sans-serif}main{max-width:1450px;margin:auto;padding:22px clamp(14px,4vw,62px)}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+small,b{letter-spacing:.13em;text-transform:uppercase;font:600 12px/1.5 system-ui;color:#efc37a}h1{font:500 32px Georgia,serif;margin:4px 0 17px}
+nav{display:flex;gap:5px;flex-wrap:wrap}nav button{font-size:14px;padding:7px 10px}a,button{font:inherit;color:#efc37a}button{background:none;cursor:pointer;border:1px solid #44494d;border-radius:6px;padding:7px 12px}button:hover,button:focus-visible,button[aria-current=true]{background:#352c1e;border-color:#deb56d;color:#fff4d6}button:focus-visible,a:focus-visible{outline:2px solid #ffe4a3;outline-offset:3px}
+section{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,27%);gap:30px;border-top:1px solid #43413b;padding:20px 0;margin-top:8px}
+#stage{min-height:290px;height:min(75vh,930px);background:#191d22;display:grid;place-items:center;overflow:hidden;border:1px solid #393c3f;border-radius:10px}svg{width:100%;height:100%;overflow:hidden} h2{font:500 clamp(23px,2.1vw,34px)/1.18 Georgia,serif;margin:13px 0}p{color:#d1d2d3}
+aside{display:flex;flex-direction:column;justify-content:center;min-width:0}#list{display:grid;gap:6px;margin-top:16px}#list button{text-align:left;font-size:14px;display:flex;align-items:center;gap:12px;padding:7px 10px;color:#dadada}#list span{font-variant-numeric:tabular-nums;color:#d9b677}
+#count{font-variant-numeric:tabular-nums}footer{color:#a5a9ae;font-size:13px;border-top:1px solid #43413b;padding:14px 0}
+#frame{cursor:zoom-in}#frame[aria-pressed=true]{cursor:zoom-out}#frame{padding:0;border:0;height:100%;width:100%;min-height:0;display:block;background:transparent}
+@media(max-width:820px){main{padding:12px}section{display:flex;flex-direction:column;gap:14px;padding:10px 0}#stage{height:55vh}#list{grid-template-columns:repeat(auto-fit,minmax(154px,1fr))}h1{font-size:26px;margin:6px 0}nav button{font-size:14px}p{margin-top:0}aside h2{margin:5px 0 12px}nav{margin:10px 0}}
+
+[hidden]{display:none!important}
+#intro{border-top:1px solid #43413b;margin-top:8px;padding:clamp(20px,3vw,42px) 0}
+#lead{display:grid;grid-template-columns:1.35fr 1fr;gap:4vw;align-items:center}
+#lead h2{font-size:clamp(34px,4.2vw,64px);line-height:1.08;max-width:19ch;margin:0}
+#lead p{font-size:clamp(16px,1.3vw,20px);max-width:59ch}
+#lead img{display:block;width:100%;max-width:456px;height:auto;margin:auto;border-radius:10px}
+#start{display:inline-block;background:#efc37a;color:#161719;font-weight:600;text-decoration:none;padding:10px 18px;border-radius:6px}
+#start:hover{background:#ffdfa8}
+#changes{display:grid;grid-template-columns:1fr 1fr;gap:0 4vw;margin:clamp(20px,3vw,42px) 0 0}
+#changes div,#upgrade{border-top:1px solid #43413b;padding:15px 0}
+#changes h3{margin:0 0 6px;font:500 23px/1.25 Georgia,serif}
+#changes p,#upgrade p{margin:4px 0}
+#intro a{text-underline-offset:4px}
+#upgrade{font-size:15px;padding-bottom:0}
+@media(max-width:820px){#lead,#changes{grid-template-columns:1fr}#lead img{max-width:360px}#lead{gap:20px}}
+</style>
+<main><a href="../index.html" style="display:inline-block;margin-bottom:12px">← Все выпуски</a><header><div><small>Draw Steel / VTTG &nbsp; 0.11.0</small><h1 id="heading">Что нового</h1></div><nav id="groups" aria-label="Разделы"></nav></header>
+
+<article id="intro">
+<div id="lead">
+<div><h2>Горение, мокрые цели и свои эффекты</h2>
+<p>Лира наступила в лаву, а потом попала под «Ядовитый пузырь». Теперь на её листе видно, кто наложил каждый эффект, когда он сработает и как его снять.</p>
+<a id="start" href="#three-effects">Смотреть 26 снимков →</a></div>
+<a href="#three-effects"><img src="png/three-effects.png" width="456" height="213" alt="На листе Лиры видны Горение, Ослаблен и Мокрый. Открыть первый снимок"></a>
+</div>
+<div id="changes">
+<div><h3><a href="#burning-editor">Свои эффекты в Мастерской</a></h3>
+<p>Выберите готовое правило для ступени способности или измените копию. Можно заменить огонь на холод и снизить скорость цели. Выберите значок и цвет, например <a href="#frost-seal">голубую снежинку</a>. Исходное правило останется в сборнике.</p></div>
+<div><h3><a href="#lava-tick">Урон в начале хода</a></h3>
+<p>Горение от лавы наносит 1d6 урона огнём до успешного спасброска. Если герой ходит дважды подряд, проверьте чат. VTTG иногда пропускает начало второго хода.</p></div>
+<div><h3><a href="#wave-after">Разные последствия одной атаки</a></h3>
+<p>У каждой цели «Ядовитого пузыря» свой результат и срок. Способность <a href="#day">«Да будет день»</a> снимает сразу все эффекты «Мокрый» с подходящего противника и наносит урон кислотой один раз.</p></div>
+<div><h3><a href="#two-bleeds">Отдельные раны</a></h3>
+<p>После передышки может исчезнуть Кровотечение из-за состояния «При смерти», а рана до спасброска останется. «Жужжащий бальзам» снимает такую рану и состояние «Ослаблен», но не устраняет причину Кровотечения при нулевой выносливости.</p></div>
+<div><h3><a href="#follower">Последователи и проекты</a></h3>
+<p>В заголовке видно, сколько мест за известность занято. Выберите проект и сразу сделайте бросок. Дни с доступом к месту работы, материалам и источнику по-прежнему считает группа.</p></div>
+<div><h3>Справочник и исправления</h3>
+<p>В записях SDR появились ссылки на книгу и страницу. <a href="#tier-pending">Запрос игрока</a> сохраняет выбранные цели. Если ответ об оплате Злобой задержался, <a href="#malice">проверьте запас и чат</a> перед повторной оплатой.</p></div>
+</div>
+<div id="upgrade"><b>Перед игрой · VTTG 1.0.137</b>
+<p>Сделайте резервную копию мира. Установите систему и три модуля версии 0.11.0 в новом мире. Старые копии способностей не обновляются автоматически. На карте видны не все значки. Откройте <a href="#token-effects">панель выбранного героя</a>, чтобы увидеть остальные.</p></div>
+</article>
+<section id="viewer" hidden><div id="stage"><button id="frame" aria-label="Переключить между фрагментом и всем экраном" aria-pressed="false"><svg id="screen" role="img"><image id="shot" x="0" y="0"/></svg></button></div><aside><div class="row"><b id="count"></b><div><button id="prev" aria-label="Предыдущий кадр">←</button> <button id="next" aria-label="Следующий кадр">→</button></div></div><div aria-live="polite"><h2 id="title"></h2><p id="caption"></p></div><div class="row"><button id="zoom">Весь экран</button><a id="raw" target="_blank" rel="noopener">Открыть PNG ↗</a></div><div id="list"></div></aside></section>
+<footer><span>Снимки из тестового мира VTTG 1.0.137. Стрелки ← → переключают кадры.</span><span>26 декабря 2026</span></footer></main>
+<script>
+const data=[{"file": "three-effects", "group": "На листе", "title": "Три эффекта на Лире", "body": "Лава вызвала Горение. «Ядовитый пузырь» добавил эффекты «Ослаблен» и «Мокрый». Огонь, разряженная батарея и волны помогают различить их по форме.", "box": null, "w": 456, "h": 213}, {"file": "burning-source", "group": "На листе", "title": "Откуда взялось Горение", "body": "В развёрнутой записи видны источник, урон и срок. Горящее существо получает 1d6 урона огнём в начале своего хода. Урон предметам Режиссёр применяет вручную.", "box": null, "w": 380, "h": 351}, {"file": "wet-sources", "group": "На листе", "title": "Что меняет «Мокрый»", "body": "Указаны существо и его способность. Мокрый ангвалотль не провоцирует атаки при перемещении. Для других существ в конце хода нужно проверить, не исчерпано ли перемещение.", "box": null, "w": 380, "h": 536}, {"file": "hero", "group": "На листе", "title": "Весь лист персонажа", "body": "Лира — копия полдера-элементалиста. После лавы и атаки ангвалотля у неё 10 из 18 выносливости. Все три эффекта видны рядом со способностями.", "box": null, "w": 2160, "h": 1830}, {"file": "hero-narrow", "group": "На листе", "title": "Лист в узком окне", "body": "Окно шириной 740 пикселей. Значки и названия остаются вместе, а срок действия при необходимости переносится на следующую строку.", "box": null, "w": 1110, "h": 1350}, {"file": "burning-editor", "group": "Редактор", "title": "Горение из сборника", "body": "На первой ступени «Печати стихий» выбрано Горение до спасброска. Описание и правило урона уже заполнены. Кнопка «Изменить копию» позволяет сделать свой вариант.", "box": null, "w": 613, "h": 343}, {"file": "frost-seal", "group": "Редактор", "title": "Ледяная печать", "body": "У копии свои название, описание, срок и механика. Голубая снежинка обозначает −1 к скорости и 1d4 урона холодом в начале хода. Горение в сборнике не меняется.", "box": null, "w": 613, "h": 475}, {"file": "workshop", "group": "Редактор", "title": "На листе героя", "body": "«Печать стихий» добавлена для примера. На каждой ступени способности можно выбрать свой эффект.", "box": null, "w": 1800, "h": 1525}, {"file": "frost-narrow", "group": "Редактор", "title": "Редактор в узком окне", "body": "На узком экране поля выстраиваются в одну колонку. Предпросмотр показывает длительность, изменение скорости и урон.", "box": null, "w": 348, "h": 878}, {"file": "two-bleeds", "group": "Кровотечение", "title": "Две причины кровотечения", "body": "Режиссёр добавил рану до спасброска. Когда выносливость упала до нуля, появилось второе Кровотечение из-за состояния «При смерти». Одну запись можно снять вручную, другая привязана к здоровью.", "box": null, "w": 380, "h": 324}, {"file": "after-recovery", "group": "Кровотечение", "title": "После передышки", "body": "Лира потратила передышку и вернула 6 выносливости. Кровотечение из-за состояния «При смерти» исчезло. Рана до спасброска и оба эффекта «Мокрый» остались.", "box": null, "w": 380, "h": 279}, {"file": "token", "group": "Жетон", "title": "Жетон на карте", "body": "В стандартной VTTG 1.0.137 на самом жетоне виден значок «Ослаблен». Внизу экрана на панели выбранного героя есть значок Горения и кнопка «+2». Дополнительные модули для значков не использовались.", "box": null, "w": 2160, "h": 1830}, {"file": "token-effects", "group": "Жетон", "title": "Эффекты выбранного героя", "body": "Кнопка «+2» раскрывает эффекты выбранного героя. Цвета на листе задаёт Draw Steel. Панель жетона рисует VTTG.", "box": null, "w": 1050, "h": 596}, {"file": "lava-tick", "group": "Горение", "title": "В начале хода", "body": "Лава нанесла по 9 урона обеим целям. У Alpha Мощь ниже 2, поэтому в начале хода герой получает ещё 6 урона огнём. У Bravo Мощь равна 2, и Горения нет.", "box": [820, 36, 750, 946], "w": 1600, "h": 1000}, {"file": "lava-save", "group": "Горение", "title": "Успешный спасбросок", "body": "Горение снято. Полученный урон остался, у Alpha по-прежнему 65 выносливости.", "box": [821, 36, 750, 946], "w": 1600, "h": 1000}, {"file": "flame-0", "group": "Горение", "title": "Огненное проклятие", "body": "У хобгоблина порог зависит от силы эффекта. Для этой атаки он равен 3. Alpha с Ловкостью 2 загорается, Bravo с Ловкостью 3 получает только урон.", "box": [1235, 490, 317, 408], "w": 1600, "h": 1000}, {"file": "fist-0", "group": "Горение", "title": "Огненный кулак", "body": "Та же цель с Ловкостью 3 загорается от удара огненного великана. Здесь порог равен 4. Толчок на 6 клеток разыгрывают за столом.", "box": [1235, 455, 317, 444], "w": 1600, "h": 1000}, {"file": "wave-before", "group": "Мокрый", "title": "Ядовитый пузырь", "body": "Каждая цель делает свою проверку. Режиссёр выбирает цели отдельно для каждой ступени результата.", "box": [1235, 125, 317, 770], "w": 1600, "h": 1000}, {"file": "wave-after", "group": "Мокрый", "title": "Три разных результата", "body": "Alpha получает 3 урона, состояния «Ослаблен» и «Мокрый». Bravo получает 2 урона и остаётся мокрым до спасброска. Charlie получает 1 урон и остаётся мокрым до конца хода.", "box": [1235, 259, 317, 643], "w": 1600, "h": 1000}, {"file": "slink", "group": "Мокрый", "title": "Союзник и противник", "body": "Один и тот же удар языком оставляет противника мокрым до спасброска и наносит 6 урона. Союзник остаётся мокрым до конца боя и не получает урона.", "box": [1235, 185, 317, 716], "w": 1600, "h": 1000}, {"file": "rainfall", "group": "Мокрый", "title": "Два срока на одном герое", "body": "Язык ангвалотля оставил героя мокрым до спасброска. Режиссёр вручную добавил второй эффект до конца боя, чтобы разыграть ливень.", "box": [69, 190, 290, 555], "w": 1600, "h": 1000}, {"file": "day", "group": "Мокрый", "title": "Да будет день", "body": "Оба источника эффекта «Мокрый» сняты. Alpha получает 6 урона кислотой один раз. Сухая цель и мокрый союзник не пострадали.", "box": [1235, 234, 317, 671], "w": 1600, "h": 1000}, {"file": "tier-pending", "group": "Подтверждение", "title": "Запрос игрока", "body": "Игрок выбрал вторую ступень на копии способности. До одобрения Режиссёра у цели 80 выносливости, эффекта ещё нет.", "box": [1233, 161, 320, 744], "w": 1600, "h": 1000}, {"file": "tier-owner", "group": "Подтверждение", "title": "Результат для игрока", "body": "После одобрения у цели 78 выносливости и один эффект «Мокрый» до спасброска. Игрок и Режиссёр видят один и тот же результат.", "box": [1233, 161, 320, 744], "w": 1600, "h": 1000}, {"file": "malice", "group": "Подтверждение", "title": "Если ответ задержался", "body": "В этом тесте Злоба уменьшилась с 7 до 5, но карточка атаки не появилась. Проверьте запас Злобы и чат перед повторной оплатой. После ручной правки Режиссёр провёл атаку.", "box": [440, 90, 560, 807], "w": 1440, "h": 1220}, {"file": "follower", "group": "Простой", "title": "Работа над проектом", "body": "Ива занимает одно место за известность. Выбрав для неё проект и подходящий навык, можно сразу сделать бросок. Учитывайте только дни с доступом к месту работы, материалам и источнику. Автоматические броски за прорывы остаются на выбор.", "box": null, "w": 645, "h": 666}], el=id=>document.getElementById(id);
+let n=0, full=false;
+const pad=i=>String(i).padStart(2,'0');
+function add(target,text,active,idx){
+ let b=document.createElement('button');b.textContent=text;b.setAttribute('aria-current',String(active));b.onclick=()=>openSlide(idx);target.append(b);return b
+}
+function draw(){
+ const r=data[n],rect=r.box && !full?r.box:[0,0,r.w,r.h];
+ el('screen').setAttribute('viewBox',rect.join(' '));
+ el('screen').setAttribute('aria-label',r.title);
+ el('shot').setAttribute('width',r.w);el('shot').setAttribute('height',r.h);
+ el('shot').setAttribute('href','png/'+r.file+'.png');
+ const stage=el('stage').getBoundingClientRect();
+ const scale=Math.min(1.45,stage.width/rect[2],stage.height/rect[3]);
+ el('screen').style.width=Math.max(1,rect[2]*scale-2)+'px';el('screen').style.height=Math.max(1,rect[3]*scale-2)+'px';
+ el('frame').setAttribute('aria-label',r.box?'Переключить между фрагментом и всем экраном':'Открыть PNG в новой вкладке');
+ el('zoom').hidden=!r.box;el('zoom').textContent=full?'Крупнее':'Весь экран'; el('frame').setAttribute('aria-pressed',String(full));
+ el('raw').href='png/'+r.file+'.png';
+}
+function openSlide(i){
+ const home=i===-1;
+ el('intro').hidden=!home;el('viewer').hidden=home;
+ el('heading').textContent=home?'Что нового':'Эффекты за игровым столом';
+ el('groups').replaceChildren();
+ add(el('groups'),'Что нового',home,-1);
+ for(const group of new Set(data.map(x=>x.group)))add(el('groups'),group,!home&&data[i%data.length].group===group,data.findIndex(x=>x.group===group));
+ window.scrollTo(0,0);
+ if(home){n=-1;history.replaceState(null,'','#notes');return}
+ n=(i+data.length)%data.length;full=false;const r=data[n];
+ el('count').textContent=pad(n+1)+' / '+pad(data.length)+' · '+r.group;
+ el('title').textContent=r.title;el('caption').textContent=r.body;el('list').replaceChildren();
+
+ data.forEach((v,j)=>{if(v.group===r.group){const b=add(el('list'),v.title,j===n,j);const num=document.createElement('span');num.textContent=pad(j+1);b.prepend(num)}});
+ draw();history.replaceState(null,'','#'+r.file);
+}
+el('prev').onclick=()=>openSlide(n-1);el('next').onclick=()=>openSlide(n===data.length-1?-1:n+1);
+el('frame').onclick=el('zoom').onclick=()=>{if(!data[n].box)return el('raw').click();full=!full;draw()};
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==='ArrowRight')el('next').click();
+ if(e.key==='ArrowLeft')openSlide(n===-1?data.length-1:n-1);
+ if(e.key==='Escape'&&n>=0){full=false;draw()}
+});
+function route(){openSlide(data.findIndex(r=>r.file===location.hash.slice(1)))}
+window.addEventListener('hashchange',route);
+window.addEventListener('resize',()=>{if(n>=0)draw()});
+route();
+</script></html>
