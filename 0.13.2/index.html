@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Что нового • Draw Steel 0.13.2 · Черновик</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111418;color:#f4efe6;font:16px/1.5 system-ui,sans-serif}main{max-width:1450px;margin:auto;padding:22px clamp(14px,4vw,62px)}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+small,b{letter-spacing:.13em;text-transform:uppercase;font:600 12px/1.5 system-ui;color:#efc37a}h1{font:500 32px Georgia,serif;margin:4px 0 17px}
+nav{display:flex;gap:5px;flex-wrap:wrap}nav button{font-size:14px;padding:7px 10px}a,button{font:inherit;color:#efc37a}button{background:none;cursor:pointer;border:1px solid #44494d;border-radius:6px;padding:7px 12px}button:hover,button:focus-visible,button[aria-current=true]{background:#352c1e;border-color:#deb56d;color:#fff4d6}button:focus-visible,a:focus-visible{outline:2px solid #ffe4a3;outline-offset:3px}
+section{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,27%);gap:30px;border-top:1px solid #43413b;padding:20px 0;margin-top:8px}
+#stage{min-height:290px;height:min(75vh,930px);background:#191d22;display:grid;place-items:center;overflow:hidden;border:1px solid #393c3f;border-radius:10px}svg{width:100%;height:100%;overflow:hidden} h2{font:500 clamp(23px,2.1vw,34px)/1.18 Georgia,serif;margin:13px 0}p{color:#d1d2d3}
+aside{display:flex;flex-direction:column;justify-content:center;min-width:0}#list{display:grid;gap:6px;margin-top:16px}#list button{text-align:left;font-size:14px;display:flex;align-items:center;gap:12px;padding:7px 10px;color:#dadada}#list span{font-variant-numeric:tabular-nums;color:#d9b677}
+#count{font-variant-numeric:tabular-nums}footer{color:#a5a9ae;font-size:13px;border-top:1px solid #43413b;padding:14px 0}
+#frame{cursor:zoom-in}#frame[aria-pressed=true]{cursor:zoom-out}#frame{padding:0;border:0;height:100%;width:100%;min-height:0;display:block;background:transparent}
+@media(max-width:820px){main{padding:12px}section{display:flex;flex-direction:column;gap:14px;padding:10px 0}#stage{height:clamp(210px,calc((100vw - 24px) * var(--preview-ratio,1)),55vh);min-height:0}#list{grid-template-columns:repeat(auto-fit,minmax(154px,1fr))}h1{font-size:26px;margin:6px 0}nav button{font-size:14px}p{margin-top:0}aside h2{margin:5px 0 12px}nav{margin:10px 0}}
+
+[hidden]{display:none!important}
+#intro{border-top:1px solid #43413b;margin-top:8px;padding:clamp(20px,3vw,42px) 0}
+#lead{display:grid;grid-template-columns:1.35fr 1fr;gap:4vw;align-items:center}
+#lead h2{font-size:clamp(34px,4.2vw,64px);line-height:1.08;max-width:19ch;margin:0}
+#lead p{font-size:clamp(16px,1.3vw,20px);max-width:59ch}
+#lead svg{display:block;width:min(100%,510px);height:auto;margin:auto;aspect-ratio:870/749}
+#start{display:inline-block;background:#efc37a;color:#161719;font-weight:600;text-decoration:none;padding:10px 18px;border-radius:6px}
+#start:hover{background:#ffdfa8}
+#changes{display:grid;grid-template-columns:1fr 1fr;gap:0 4vw;margin:clamp(20px,3vw,42px) 0 0}
+#changes div,#upgrade{border-top:1px solid #43413b;padding:15px 0}
+#changes h3{margin:0 0 6px;font:500 23px/1.25 Georgia,serif}
+#changes p,#upgrade p{margin:4px 0}
+#intro a{text-underline-offset:4px}
+#upgrade{font-size:15px;padding-bottom:0}
+@media(max-width:820px){#lead,#changes{grid-template-columns:1fr}#lead{gap:20px}}
+</style>
+<main><a href="../index.html" style="display:inline-block;margin-bottom:12px">← Все выпуски</a><header><div><small>Draw Steel / VTTG &nbsp; 0.13.2 · Черновик</small><h1 id="heading">Что нового</h1></div><nav id="groups" aria-label="Разделы"></nav></header>
+<article id="intro">
+<div id="lead">
+<div><h2>Лист героя за игровым столом</h2>
+<p>Посмотрите, что принесёт привал, найдите нужную реакцию и оставьте её карточку рядом с картой. В «Снаряжении» можно сравнить бонусы комплектов и увидеть, как подействует расходуемое сокровище.</p>
+<a id="start" href="#progress">Открыть лист героя →</a></div>
+<a href="#overview" aria-label="Открыть пример вкладки «Герой»"><svg viewBox="79 132 870 749"><image href="png/overview.png" width="1600" height="1000"/></svg></a>
+</div>
+<div id="changes">
+<div><h3><a href="#progress">Опыт и победы</a></h3><p>Сплошная часть шкалы показывает набранный опыт, штриховка — опыт за победы после привала. Шкала подсвечивается, когда опыта уже хватает на уровень или хватит после привала. Нажмите на неё, чтобы увидеть прогноз на следующий бой и привал.</p></div>
+<div><h3><a href="#journey">Путь героя</a></h3><p>Главы идут от текущего уровня к происхождению, культуре и карьере. Найдите перк в указателе и сразу откройте его главу. Дополнительный перк или титул можно <a href="#reordered">переставить в пути</a>. Рядом с аспектом видны языки и <a href="#movement">разбор движения</a>.</p></div>
+<div><h3><a href="#skills">Проверки и навыки</a></h3><p>«Проверка» доступна из любой вкладки. Выберите навык или проверку без навыка. В монтаже уже потраченный навык отмечен в списке. Значок глаза показывает <a href="#skill-sources">источники</a>. Можно <a href="#skill-add">добавить навык кампании</a> и <a href="#skill-undo">вернуть его после удаления</a>. Карандаш рядом с языками открывает <a href="#languages">редактор языков</a>.</p></div>
+<div><h3><a href="#actions">Способности и базовые действия</a></h3><p>Собственные способности стоят выше базовых. Фильтр <a href="#reactions">«Реакции»</a> охватывает обе группы. <a href="#search">Поиск</a> тоже ищет по всему списку, даже если был выбран другой тип действия.</p></div>
+<div><h3><a href="#pin">Карточка способности рядом с картой</a></h3><p>Закрепите карточку, чтобы сохранить правила и ступени броска на виду. При <a href="#targets">выборе целей</a> под карточкой появятся отметки, цена и остаток ресурса. Переход между картой и <a href="#target-list">списком</a> сохраняет отметки.</p></div>
+<div><h3><a href="#share">Как показать способность в чате</a></h3><p>«Показать в чате» отправляет описание для чтения. «Использовать» объявляет применение способности без броска, например «Свет». У <a href="#harmonize">«Гармонизации»</a> можно выбрать дополнительные очки драмы и увидеть полную цену до применения.</p></div>
+<div><h3><a href="#surge">Всплески и правки броска</a></h3><p>Перед сохранением видно, у какой цели изменится урон. На другом ударе два всплеска могут <a href="#potency">повысить порог мощности</a>. Цена самой способности возвращается отдельно.</p></div>
+<div><h3><a href="#gear">Комплекты и сокровища</a></h3><p>Бонусы двух комплектов выровнены для сравнения. Коронная способность раскрывается под обоими комплектами. Сокровище можно закрепить и <a href="#gear-levels">просмотреть его будущие свойства</a>.</p></div>
+<div><h3><a href="#balm">Расходуемые сокровища</a></h3><p>Подтверждение показывает остаток запаса и предстоящие изменения. Если нужно выбрать способ применения, как у <a href="#paradox">«Парадокса в бутылке»</a>, сначала отметьте вариант. Отмена сохраняет запас.</p></div>
+</div>
+<div id="upgrade"><b>Перед игрой · VTTG 1.0.137</b><p>Перед установкой сохраните резервную копию мира. Обновите систему Draw Steel и модуль справочника SDR до 0.13.2. В справочнике обновлена «Гармонизация» Трубадура, чтобы лист мог показать допустимую стоимость вызвавшей её способности и посчитать доплату. После установки проверьте источник, подтвердите доверие к коду и перезапустите мир. Готовые герои и «Дорога в Бродхёрст» остаются на версии 0.12.1.</p></div>
+</article>
+<section id="viewer" hidden><div id="stage"><button id="frame" aria-label="Переключить между фрагментом и всем экраном" aria-pressed="false"><svg id="screen" role="img"><image id="shot" x="0" y="0"/></svg></button></div><aside><div class="row"><b id="count"></b><div><button id="prev" aria-label="Предыдущий кадр">←</button> <button id="next" aria-label="Следующий кадр">→</button></div></div><div aria-live="polite"><h2 id="title"></h2><p id="caption"></p></div><div class="row"><button id="zoom">Весь экран</button><a id="raw" target="_blank" rel="noopener">Открыть PNG ↗</a></div><div id="list"></div></aside></section>
+<footer><span>Снимки из тестового мира VTTG 1.0.137. Стрелки ← → переключают кадры.</span><time datetime="2026-12-30">Черновик от 30 декабря 2026</time></footer></main>
+<script>
+const data=[
+ {
+  "file": "progress",
+  "group": "Герой",
+  "title": "Опыт и победы до привала",
+  "body": "У Фарина 13 из 16 опыта и 3 победы. Нажмите на шкалу, чтобы увидеть прогноз. Если начать следующий бой без привала, герой получит 3 свирепости. Завершение привала превратит победы в опыт и сбросит их до нуля. Опыт и победы меняются отдельно под именем. Enter сохраняет правку, Esc отменяет.",
+  "box": [
+   80,
+   135,
+   870,
+   423
+  ],
+  "w": 1600,
+  "h": 1000
+ },
+ {
+  "file": "overview",
+  "group": "Герой",
+  "title": "Аспект, языки и путь героя",
+  "body": "Аспект и языки видны рядом с размером, скоростью, отходом и устойчивостью. Ниже начинается путь героя. Выберите главу, чтобы прочитать её особенности, или откройте указатель «Перки» и перейдите к нужной записи.",
+  "box": [
+   80,
+   460,
+   875,
+   478
+  ],
+  "w": 1600,
+  "h": 1000
+ },
+ {
+  "file": "journey",
+  "group": "Герой",
+  "title": "С текущего уровня до начала приключений",
+  "body": "У Ругара открыта глава 4-го уровня с «Растущей свирепостью». Ниже идут предыдущие уровни, карьера и происхождение. Иконка «Развернуть путь» показывает главы подряд.",
+  "box": [
+   78,
+   177,
+   869,
+   723
+  ],
+  "w": 1600,
+  "h": 1000
+ },
+ {
+  "file": "reordered",
+  "group": "Герой",
+  "title": "Титул на своём месте в пути",
+  "body": "В карточке титула «Хранитель древних знаний» выбрали 3-й уровень в поле «Место в пути». Теперь титул стоит после «Непоколебимости». «Отменить перемещение» возвращает прежнее место. Порядок записей оставляет правила и бонусы героя прежними.",
+  "box": [
+   78,
+   178,
+   869,
+   688
+  ],
+  "w": 1600,
+  "h": 1000
+ },
+ {
+  "file": "movement",
+  "group": "Герой",
+  "title": "Из чего складывается скорость",
+  "body": "Раскройте строку с размером, скоростью, отходом и устойчивостью. Скорость Фарина складывается из 5 клеток от происхождения и +1 за «Пантеру». В узком окне разбор открывается под строкой движения.",
+  "box": [
+   260,
+   568,
+   507,
+   372
+  ],
+  "w": 1600,
+  "h": 1000
+ },
+ {
+  "file": "skills",
+  "group": "Герой",
+  "title": "Проверка из любой вкладки",
+  "body": "Откройте «Проверка» и выберите навык или «Без навыка». Подходящий навык добавит +2. Характеристика и сложность задаются отдельно. Значок глаза показывает источники навыков, а «+» добавляет навык кампании.",
+  "box": [
+   80,
+   458,
+   877,
+   433
+  ],
+  "w": 1600,
+  "h": 1000
+ },
+ {
+  "file": "skill-add",
+  "group": "Герой",
+  "title": "Навык, который нужен вашей кампании",
+  "body": "В списке навыков нажмите «+», введите название и выберите группу, которую определил Режиссёр. Здесь Фарин добавляет «Суповарение» в «Ремесло». Сохранённый навык можно выбрать при проверке.",
+  "box": [
+   273,
+   386,
+   467,
+   324
+  ],
+  "w": 1600,
+  "h": 1000
+ },
+ {
+  "file": "skill-sources",
+  "group": "Герой",
+  "title": "Откуда взялся навык",
+  "body": "Нажмите на значок глаза в списке навыков. Под названиями появятся источники. У «Суповарения» показана «Кампания», а у «Кузнечного дела» — культурная особенность.",
+  "box": [
+   486,
+   419,
+   467,
+   540
+  ],
+  "w": 1600,
+  "h": 1000
+ },
+ {
+  "file": "skill-undo",
+  "group": "Герой",
+  "title": "Вернуть удалённый навык",
+  "body": "Крестик рядом с навыком кампании убирает его с листа. Нажмите «Вернуть» в той же строке, чтобы восстановить его.",
+  "box": [
+   486,
+   418,
+   467,
+   500
+  ],
+  "w": 1600,
+  "h": 1000
+ },
+ {
+  "file": "languages",
+  "group": "Герой",
+  "title": "Добавить язык вручную",
+  "body": "Нажмите на карандаш рядом с языками в строке аспекта. Языки, полученные от карьеры или культуры, показаны с источниками. Здесь Фарин добавляет «Драконий». «Сохранить» запишет изменение, «Отмена» закроет редактор.",
+  "box": [
+   280,
+   380,
+   467,
+   334
+  ],
+  "w": 1600,
+  "h": 1000
+ },
+ {
+  "file": "actions",
+  "group": "Способности",
+  "title": "Сначала способности героя",
+  "body": "Список начинается с собственных способностей героя. Коронные идут первыми внутри своего типа, затем способности упорядочены по базовой стоимости. По ссылке «Базовые» можно сразу перейти к общим действиям.",
+  "box": [
+   80,
+   464,
+   867,
+   478
+  ],
+  "w": 1600,
+  "h": 1000
+ },
+ {
+  "file": "reactions",
+  "group": "Способности",
+  "title": "Реакции героя и базовых действий",
+  "body": "Выберите «Реакции» в списке действий. Фильтр покажет и реакции героя, и базовую «Атаку по возможности». Так можно сверить условие срабатывания перед ответом.",
+  "box": [
+   244,
+   481,
+   530,
+   319
+  ],
+  "w": 1600,
+  "h": 1000
+ },
+ {
+  "file": "search",
+  "group": "Способности",
+  "title": "Поиск по всему списку",
+  "body": "Лупа открывает поиск по способностям героя и базовым действиям. «К фильтрам» или Esc вернёт прежний фильтр.",
+  "box": [
+   244,
+   481,
+   530,
+   325
+  ],
+  "w": 1600,
+  "h": 1000
+ },
+ {
+  "file": "pin",
+  "group": "Карта и чат",
+  "title": "Держите карточку рядом с картой",
+  "body": "Нажмите на строку способности, чтобы закрепить полную карточку. В ней остаются дальность, цели и результаты всех трёх ступеней. Карточку можно переместить и читать при свёрнутом листе героя.",
+  "box": [
+   228,
+   56,
+   991,
+   842
+  ],
+  "w": 1600,
+  "h": 1000
+ },
+ {
+  "file": "targets",
+  "group": "Карта и чат",
+  "title": "Три цели для «Назад!»",
+  "body": "Нажмите «Выбрать цели». Три врага в квадрате отмечены, и внизу указана цена 3 свирепости с остатком 3 после броска. Список упорядочен по расстоянию. Отметки сохраняются при переходе между картой и списком. Esc отменяет выбор, а лист снова открывается, если его свернули при прицеливании.",
+  "box": [
+   9,
+   55,
+   992,
+   940
+  ],
+  "w": 1600,
+  "h": 1000
+ },
+ {
+  "file": "target-list",
+  "group": "Карта и чат",
+  "title": "Уточнить выбор в списке",
+  "body": "Под закреплённой карточкой нажмите «Список». Отмеченная цель сохранится. Расстояния видны рядом с именами, а строка «Вне дистанции» предупреждает о дальних целях. Здесь же можно указать укрытие и вернуться кнопкой «На карту».",
+  "box": [
+   11,
+   55,
+   417,
+   661
+  ],
+  "w": 1600,
+  "h": 1000
+ },
+ {
+  "file": "share",
+  "group": "Карта и чат",
+  "title": "Показать описание или применить",
+  "body": "У «Света» есть «Показать в чате» и «Использовать». В чате первая запись помечена «Для справки», вторая — «Использовать». У «Света» нет силового броска, поэтому обе записи показывают текст способности.",
+  "box": [
+   785,
+   56,
+   756,
+   832
+  ],
+  "w": 1600,
+  "h": 1000
+ },
+ {
+  "file": "surge",
+  "group": "Карта и чат",
+  "title": "Всплеск для одной цели",
+  "body": "После «Назад!» откройте «Изменить бросок» в чате и выберите цель. При трате одного всплеска урон Красноглаза вырастет с 15 до 17, а у двух остальных целей останется 15. «Сохранить» применяет правку, «Отмена» сохраняет всплеск.",
+  "box": [
+   646,
+   251,
+   365,
+   554
+  ],
+  "w": 1600,
+  "h": 1000
+ },
+ {
+  "file": "potency",
+  "group": "Карта и чат",
+  "title": "Всплески для повышения мощности",
+  "body": "У «Кровь за кровь!» есть проверка против порога Мощности. За два всплеска порог для выбранной цели вырастет с 0 до 1. Возврат цены способности доступен отдельно и срабатывает один раз.",
+  "box": [
+   646,
+   251,
+   367,
+   554
+  ],
+  "w": 1600,
+  "h": 1000
+ },
+ {
+  "file": "harmonize",
+  "group": "Карта и чат",
+  "title": "«Гармонизация» за пять драмы",
+  "body": "У Саэры 6 драмы. Она добавила 2 к базовой цене 3, чтобы ответить на способность стоимостью до 5. В карточке видны полная цена и остаток 1. Игрок и Режиссёр сверяют условие срабатывания за столом.",
+  "box": [
+   10,
+   47,
+   415,
+   666
+  ],
+  "w": 1600,
+  "h": 1000
+ },
+ {
+  "file": "gear",
+  "group": "Снаряжение",
+  "title": "Два комплекта в одной полосе",
+  "body": "Сравните «Рейнджера» и «Сияющие Доспехи». Зачёркнутый бонус к ближнему урону сейчас уступил второму комплекту. Нажмите «Источники бонусов», чтобы выбрать, какой комплект даёт каждый из общих бонусов. Нажмите на коронную способность, чтобы прочитать её под обоими комплектами.",
+  "box": [
+   77,
+   170,
+   874,
+   764
+  ],
+  "w": 1600,
+  "h": 1000
+ },
+ {
+  "file": "gear-narrow",
+  "group": "Снаряжение",
+  "title": "Два комплекта в узком окне",
+  "body": "В узком окне комплекты стоят друг под другом. Нажмите на коронную способность, чтобы раскрыть её описание. Сокровища тоже открываются прямо в списке.",
+  "box": [
+   255,
+   121,
+   520,
+   821
+  ],
+  "w": 1600,
+  "h": 1000
+ },
+ {
+  "file": "gear-levels",
+  "group": "Снаряжение",
+  "title": "Свойства сокровища на будущих уровнях",
+  "body": "Наведите курсор на «Клинок Квинтэссенции» или перейдите к строке с клавиатуры. Нажатие закрепляет карточку, а в узком окне раскрывает её под строкой. На снимке открыт 5-й уровень свойств. Просмотр оставляет бонусы героя прежними. Ссылка на источник открывает полный текст.",
+  "box": [
+   77,
+   174,
+   874,
+   760
+  ],
+  "w": 1600,
+  "h": 1000
+ },
+ {
+  "file": "balm",
+  "group": "Снаряжение",
+  "title": "Что изменится после одной дозы",
+  "body": "Нажмите «Использовать» у «Жужжащего бальзама». Перед подтверждением видно, что в запасе останется одна доза, обычные кровотечение и ослабление будут сняты, а скорость вырастет с 6 до 8 до начала следующего хода. Эффект скорости сохраняется и после расхода последней дозы.",
+  "box": [
+   487,
+   451,
+   463,
+   453
+  ],
+  "w": 1600,
+  "h": 1000
+ },
+ {
+  "file": "paradox",
+  "group": "Снаряжение",
+  "title": "Сначала выпить или бросить",
+  "body": "У «Парадокса в бутылке» сначала выберите способ применения. На снимке выбрано «Бросить», поэтому рядом показаны правила броска и его последствия. «Потратить 1» списывает предмет, а изменение событий решает Режиссёр. «Отмена» или Esc сохраняет запас.",
+  "box": [
+   487,
+   451,
+   463,
+   471
+  ],
+  "w": 1600,
+  "h": 1000
+ }
+], el=id=>document.getElementById(id);
+let n=0, full=false;
+const pad=i=>String(i).padStart(2,'0');
+function add(target,text,active,idx){
+ let b=document.createElement('button');b.textContent=text;b.setAttribute('aria-current',String(active));b.onclick=()=>openSlide(idx);target.append(b);return b
+}
+function draw(){
+ const r=data[n],rect=r.box && !full?r.box:[0,0,r.w,r.h];
+ el('screen').setAttribute('viewBox',rect.join(' '));
+ el('screen').setAttribute('aria-label',r.title);
+ el('shot').setAttribute('width',r.w);el('shot').setAttribute('height',r.h);
+ el('shot').setAttribute('href','png/'+r.file+'.png');
+ el('stage').style.setProperty('--preview-ratio',rect[3]/rect[2]);
+ const stage=el('stage').getBoundingClientRect();
+ const scale=Math.min(1.45,stage.width/rect[2],stage.height/rect[3]);
+ el('screen').style.width=Math.max(1,rect[2]*scale-2)+'px';el('screen').style.height=Math.max(1,rect[3]*scale-2)+'px';
+ el('frame').setAttribute('aria-label',r.box?'Переключить между фрагментом и всем экраном':'Открыть PNG в новой вкладке');
+ el('zoom').hidden=!r.box;el('zoom').textContent=full?'Крупнее':'Весь экран'; el('frame').setAttribute('aria-pressed',String(full));
+ el('raw').href='png/'+r.file+'.png';
+}
+function openSlide(i){
+ const home=i===-1;
+ el('intro').hidden=!home;el('viewer').hidden=home;
+ el('heading').textContent=home?'Что нового':'За игровым столом';
+ const focusGroup=el('groups').contains(document.activeElement);
+ const focusList=el('list').contains(document.activeElement);
+ el('groups').replaceChildren();
+ add(el('groups'),'Что нового',home,-1);
+ for(const group of new Set(data.map(x=>x.group)))add(el('groups'),group,!home&&data[i%data.length].group===group,data.findIndex(x=>x.group===group));
+ window.scrollTo(0,0);
+ if(home){n=-1;if(focusGroup)el('groups').firstElementChild.focus({preventScroll:true});history.replaceState(null,'','#notes');return}
+ n=(i+data.length)%data.length;full=false;const r=data[n];
+ el('count').textContent=pad(n+1)+' / '+pad(data.length)+' · '+r.group;
+ el('title').textContent=r.title;el('caption').textContent=r.body;el('list').replaceChildren();
+
+ data.forEach((v,j)=>{if(v.group===r.group){const b=add(el('list'),v.title,j===n,j);const num=document.createElement('span');num.textContent=pad(j+1);b.prepend(num)}});
+ if(focusGroup)el('groups').querySelector('[aria-current=true]').focus({preventScroll:true});
+ if(focusList)el('list').querySelector('[aria-current=true]').focus({preventScroll:true});
+ draw();history.replaceState(null,'','#'+r.file);
+}
+el('prev').onclick=()=>openSlide(n-1);el('next').onclick=()=>openSlide(n===data.length-1?-1:n+1);
+el('frame').onclick=el('zoom').onclick=()=>{if(!data[n].box)return el('raw').click();full=!full;draw()};
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==='ArrowRight'){e.preventDefault();el('next').click()}
+ if(e.key==='ArrowLeft'){e.preventDefault();openSlide(n===-1?data.length-1:n-1)}
+ if(e.key==='Escape'&&n>=0){full=false;draw()}
+});
+function route(){openSlide(data.findIndex(r=>r.file===location.hash.slice(1)))}
+window.addEventListener('hashchange',route);
+window.addEventListener('resize',()=>{if(n>=0)draw()});
+route();
+</script>
+</html>
