@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Что нового • Draw Steel 0.16.0</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111418;color:#f4efe6;font:16px/1.5 system-ui,sans-serif}main{max-width:1450px;margin:auto;padding:22px clamp(14px,4vw,62px)}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+small,b{letter-spacing:.13em;text-transform:uppercase;font:600 12px/1.5 system-ui;color:#efc37a}h1{font:500 32px Georgia,serif;margin:4px 0 17px}
+nav{display:flex;gap:5px;flex-wrap:wrap}nav button{font-size:14px;padding:7px 10px}a,button{font:inherit;color:#efc37a}button{background:none;cursor:pointer;border:1px solid #44494d;border-radius:6px;padding:7px 12px}button:hover,button:focus-visible,button[aria-current=true]{background:#352c1e;border-color:#deb56d;color:#fff4d6}button:focus-visible,a:focus-visible{outline:2px solid #ffe4a3;outline-offset:3px}
+section{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,27%);gap:30px;border-top:1px solid #43413b;padding:20px 0;margin-top:8px}
+#stage{min-height:290px;height:min(64vh,760px);background:#191d22;display:grid;place-items:center;overflow:hidden;border:1px solid #393c3f;border-radius:10px}svg{width:100%;height:100%;overflow:hidden} h2{font:500 clamp(23px,2.1vw,34px)/1.18 Georgia,serif;margin:13px 0}p{color:#d1d2d3}
+aside{display:flex;flex-direction:column;justify-content:center;min-width:0}#list{display:grid;gap:6px;margin-top:16px}#list button{text-align:left;font-size:14px;display:flex;align-items:center;gap:12px;padding:7px 10px;color:#dadada}#list span{font-variant-numeric:tabular-nums;color:#d9b677}
+#count{font-variant-numeric:tabular-nums}footer{color:#a5a9ae;font-size:13px;border-top:1px solid #43413b;padding:14px 0}
+#frame{cursor:zoom-in}#frame[aria-pressed=true]{cursor:zoom-out}#frame{padding:0;border:0;height:100%;width:100%;min-height:0;display:block;background:transparent}
+@media(max-width:820px){main{padding:12px}section{display:flex;flex-direction:column;gap:14px;padding:10px 0}#stage{height:clamp(210px,calc((100vw - 24px) * var(--preview-ratio,1)),55vh);min-height:0}#list{grid-template-columns:repeat(auto-fit,minmax(154px,1fr))}h1{font-size:26px;margin:6px 0}nav button{font-size:14px}p{margin-top:0}aside h2{margin:5px 0 12px}nav{margin:10px 0}}
+
+[hidden]{display:none!important}
+#intro{border-top:1px solid #43413b;margin-top:8px;padding:clamp(20px,3vw,42px) 0}
+#lead{display:grid;grid-template-columns:1.35fr 1fr;gap:4vw;align-items:center}
+#lead h2{font-size:clamp(34px,4.2vw,64px);line-height:1.08;max-width:19ch;margin:0}
+#lead p{font-size:clamp(16px,1.3vw,20px);max-width:59ch}
+#lead svg{display:block;width:min(100%,390px);height:auto;margin:auto;aspect-ratio:530/465}
+#start{display:inline-block;background:#efc37a;color:#161719;font-weight:600;text-decoration:none;padding:10px 18px;border-radius:6px}
+#start:hover{background:#ffdfa8}
+#changes{display:grid;grid-template-columns:1fr 1fr;gap:0 4vw;margin:clamp(20px,3vw,42px) 0 0}
+#changes div,#authors,#upgrade{border-top:1px solid #43413b;padding:15px 0}
+#changes>h2{grid-column:1/-1;margin:28px 0 8px}#changes h3{margin:0 0 6px;font:500 23px/1.25 Georgia,serif}
+#changes p,#upgrade p{margin:4px 0}
+#intro a{text-underline-offset:4px}
+#authors code{color:#efc37a;overflow-wrap:anywhere}#authors p{max-width:90ch}#upgrade{font-size:15px;padding-bottom:0}
+@media(max-width:820px){#lead,#changes{grid-template-columns:1fr}#lead{gap:20px}}
+</style>
+<main><a href="../index.html" style="display:inline-block;margin-bottom:12px">← Все выпуски</a><header><div><small>Draw Steel / VTTG &nbsp; 0.16.0</small><h1 id="heading" tabindex="-1">Что нового</h1></div><nav id="groups" aria-label="Разделы"></nav></header>
+<article id="intro">
+<div id="lead"><div><h2>Следующий удар — новая цель</h2>
+<p>Режиссёр видит над жетонами, сколько миньонов атакует каждую цель, и может перераспределить весь отряд щелчками по карте. После применения способности прежние цели очищаются, даже если тот же герой тут же повторяет приём.</p>
+<a id="start" href="#map">Посмотреть распределение атак</a></div>
+<a href="#map" aria-label="Распределение атак отряда на карте"><svg viewBox="530 440 530 465" aria-hidden="true"><image href="png/map.png" width="1600" height="1000"/></svg></a></div>
+<div id="changes">
+<div><h3>Что проверить перед броском и перемещением</h3><p>Перед броском отряда проверьте этаж каждой цели. В 0.16.0 и 0.16.1 автоматическое распределение может выбрать героя за перекрытием без предупреждения. Вручную переназначьте миньона или пропустите его атаку.</p><p>Если на пути стоит крупное существо, проверьте все занятые им клетки. Система может пропустить столкновение у края жетона. В таком случае остановите движение и учтите урон вручную.</p></div>
+<div><h3>Чей ход?</h3><p>В начале боя отметьте застигнутых врасплох. Во время боя на баннере видны действующий персонаж и сторона, справа — выносливость. Режиссёр может настроить кадрирование портрета. В режиме ручного подтверждения <a href="#waiting">игрок отправляет запрос</a>, а <a href="#request">Режиссёр решает, завершить ли ход</a>. Без ручного подтверждения ждать ответа не нужно. При провоцированной атаке игрок может выбрать свободный удар в ближнем бою, разрешённую особенностью замену или разобрать атаку вручную.</p></div>
+<div><h3>Толчок, притягивание и сдвиг</h3><p>Для поддерживаемых эффектов после применения броска <a href="#move">проверьте путь цели</a>. Несколько целей можно разобрать по очереди и вернуться к результату из чата. При <a href="#slide">сдвиге с поворотом</a> укажите клетки по порядку. Жетон сдвинется после подтверждения. Для игроков действует настройка подтверждения урона, отдельно от передачи хода. Если исходную клетку восстановить нельзя, например у старой записи отряда, переместите жетон вручную.</p></div>
+<div><h3>Создание героя и простой</h3><p>При выборе происхождения, навыков и языков откройте варианты на листе. Можно вписать язык кампании. До выбора первого комплекта просмотрите его бонусы и способность. При смене комплекта сравните бонусы до и после замены. Для Проводника и Цензора божества берутся из сборника SDR. В простой сравните проекты и <a href="#worker">назначьте последователя</a> на нужный срок. Ищите сокровища и рецепты по уровню. При подготовке проекта проверьте руководство и доступные очки от карьеры.</p></div>
+<div><h3>Больше места для игры</h3><p>У окон теперь компактный заголовок. Свёрнутый герой возвращается через полоску внизу экрана. В <a href="../0.16.1/index.html">обновлении 0.16.1</a> исправлен крестик в режиме высокой контрастности.</p></div>
+<div><h3>Два независимых модуля</h3><p>«Готовые герои» и «Дорога в Бродхёрст» открываются отдельно. Импортируйте героя или явно создайте копию для другого игрока. Проверьте размер жетона после импорта. Передачу ведите с одного места Режиссёра.</p><p>Карты приключения используют клетки. Если сетка несовместима, подготовка остановится. Проверьте единицы измерения мира. При повторной подготовке сохраняются правки и видимость. Отмена последней расстановки убирает жетоны, сохраняя существ, используемых в других местах. Новые иллюстрации сохраняются в мире. В старом мире проверьте ссылки на файлы модуля перед его удалением.</p></div>
+<div><h3>Авторам модулей</h3><p>Регистрируйте собственные действия через клиент VTTG. Система больше не собирает записи приключений и готовых героев в общем окне. В SDR классы ссылаются на записи <code>deity</code> вместо встроенных списков божеств.</p></div>
+<div><h3>Один бросок на отряд</h3><p>Ближайшие противники уже выбраны. Можно сразу нажать «Бросок» или поправить <a href="#map">распределение на карте</a>. Каждая галочка над жетоном означает одного атакующего. Щелчок левой кнопкой добавляет миньона, правой — снимает. На одну цель могут напасть до трёх миньонов.</p><p>Сначала присоединяется свободный миньон. Если заняты все, система переносит на новую цель прежде всего автоматически назначенного. При сомнительной дистанции появляется подсказка «Проверьте дистанцию». В разделе «Назначения по миньонам» можно сменить цель конкретного миньона или пропустить его атаку.</p><p>В разделе <a href="#damage">«Применено»</a> Режиссёр видит, кто сколько потерял. Имена из закрытых листов остаются скрытыми в общедоступном тексте.</p></div>
+<div><h3>Способности противников</h3><p>Нажмите название способности в панели боя, чтобы прочитать её до броска. Если у монстра один видимый жетон на квадратной сетке, <a href="#burst">вспышка появится</a> вокруг него. Проверьте цели и поправьте их до броска. При неоднозначном положении выберите область вручную. Для целей с особыми условиями проверьте список самостоятельно.</p><p>Цели броска остаются в карточке результата. Исправление списка в чате не переносит его в следующую атаку.</p></div>
+<div><h3>На листе героя</h3><p><a href="#abilities">У способностей и проверок характеристик</a> теперь отдельные модификаторы. Чтобы <a href="#ability-edit">добавить способность</a>, откройте ползунки на вкладке «Способности». <a href="#hero">Общие параметры героя</a>, языки, иммунитеты, уязвимости и раздел «До приключений» редактируются в инструментах вкладки «Герой».</p></div>
+<div><h3>Одна кнопка для передышки</h3><p>Вместо меню с двумя похожими действиями лист показывает подходящий вариант. <a href="#recovery">В бою умирающему герою</a> нужна помощь союзника. Когда союзник помог, нажмите «С помощью союзника» на листе умирающего. Передышку тратит сам герой. Вне боя и другой опасности он может потратить передышку самостоятельно.</p></div>
+<div><h3>Временная выносливость</h3><p>Для прямой выдачи временной выносливости союзникам нажмите «Применить эффект» в чате. Система оставит большее значение. <a href="#faith">Пример на второй ступени</a>. Условные эффекты разбирайте за столом. В конце боя снимите временную выносливость вручную, если эффект не указывает другой срок. В бою миньоны её не получают. Для сформированного отряда вне боя учитывайте её вручную.</p></div>
+<div><h3>События в чате</h3><p><a href="#victories">Победы</a>, <a href="#villain">действия злодея</a> и другие открытые игровые события теперь оформлены в одном стиле. Режиссёр может снова прочитать действие злодея из открытого чата. Технические уведомления о шаблонах остаются простыми. Для закрытых бросков используется оформление VTTG.</p></div>
+<div><h3>Переговоры</h3><p>Теперь уже при <a href="#talk">подготовке встречи</a> Режиссёр видит те же шкалы Интереса и Терпения, что и во время разговора. Выберите отношение собеседника или задайте числа вручную. В списке <a href="#offers">предложений</a> подсвечен ответ для начального Интереса. Карандаш на баннере позволяет <a href="#art">выбрать пейзаж или герб</a> до начала переговоров и сменить его во время встречи.</p></div>
+</div>
+<div id="upgrade"><h2>Перед обновлением</h2>
+<p>Остановите мир и сохраните резервную копию вместе с прежними пакетами. Для VTTG 1.0.225 выбирайте выпуск 0.16.1 системы и SDR. Если используете готовых героев или приключение, обновите их до той же версии. Проверьте источник, выберите «Библиотека систем → DrawSteel → Доверять коду», перезапустите мир и проверьте единицы измерения «Клетки».</p>
+<p>В настройках мира разрешите запуск кода установленных модулей «Готовые герои» и «Дорога в Бродхёрст». Откройте их от имени Режиссёра. Не храните секреты в заметках героев. VTTG передаёт данные листа другим клиентам даже при отключённом общем доступе.</p>
+<p>Для отката верните копию мира и пакеты, сохранённые перед обновлением.</p></div>
+</article>
+<section id="viewer" hidden><div id="stage"><button id="frame" aria-label="Переключить между фрагментом и всем экраном" aria-pressed="false"><svg id="screen" role="img"><image id="shot" x="0" y="0"/></svg></button></div><aside><div class="row"><b id="count"></b><div><button id="prev" aria-label="Предыдущий кадр">←</button> <button id="next" aria-label="Следующий кадр">→</button></div></div><div aria-live="polite"><h2 id="title"></h2><p id="caption"></p></div><div class="row"><button id="zoom">Весь экран</button><a id="raw" target="_blank" rel="noopener">Открыть PNG ↗</a></div><div id="list"></div></aside></section>
+<footer><span>Примеры из тестовых миров VTTG 1.0.225. Стрелки ← → переключают кадры.</span><time datetime="2027-01-02">2 января 2027</time></footer></main>
+<script>
+const data=[
+  {
+    "file": "recovery",
+    "group": "Герой",
+    "title": "Передышка с помощью союзника",
+    "body": "На листе умирающего героя вместо двух способов потратить передышку теперь одна кнопка «С помощью союзника». В бою союзник помогает, а передышку тратит сам герой. Вне боя и другой опасности помощь для этого не нужна. Снимок ранней сборки 0.16. Оформление окон с тех пор изменилось.",
+    "w": 560,
+    "h": 940,
+    "box": [
+      16,
+      336,
+      527,
+      271
+    ]
+  },
+  {
+    "file": "hero",
+    "group": "Герой",
+    "title": "Настройки героя",
+    "body": "На вкладке «Герой» собраны языки, иммунитеты и уязвимости. Зрение, права доступа и лицензия остаются общими для всех вкладок. Снимок ранней сборки 0.16. Оформление окон с тех пор изменилось.",
+    "w": 920,
+    "h": 940,
+    "box": [
+      330,
+      395,
+      590,
+      545
+    ]
+  },
+  {
+    "file": "abilities",
+    "group": "Герой",
+    "title": "Модификаторы способности",
+    "body": "Настройка броска переехала к способностям. Перевес, помеха и ступень больше не переходят с проверки характеристики на способность и обратно. Снимок ранней сборки 0.16. Оформление окон с тех пор изменилось.",
+    "w": 920,
+    "h": 940,
+    "box": [
+      355,
+      505,
+      555,
+      353
+    ]
+  },
+  {
+    "file": "ability-edit",
+    "group": "Герой",
+    "title": "Добавление способности",
+    "body": "В узком листе откройте инструменты вкладки «Способности». Здесь теперь добавляют способности, а в списке остались действия для игры. Снимок ранней сборки 0.16. Оформление окон с тех пор изменилось.",
+    "w": 560,
+    "h": 940,
+    "box": [
+      20,
+      610,
+      530,
+      320
+    ]
+  },
+  {
+    "file": "worker",
+    "group": "Герой",
+    "title": "Кому поручить работу",
+    "body": "В окне назначения видны характеристики Миры, оставшиеся дни работы и два проекта. Выберите проект и срок до броска. Пример из тестового мира.",
+    "w": 1600,
+    "h": 1000,
+    "box": [
+      590,
+      80,
+      440,
+      850
+    ]
+  },
+  {
+    "file": "talk",
+    "group": "Переговоры",
+    "title": "Подготовка переговоров",
+    "body": "После вставки текста приключения у Гогеллвика один ромб Интереса и пять делений Терпения. Те же шкалы останутся во время разговора. До начала встречи Режиссёр может поправить числа, скрыть их от игроков или добавить тему как мотив либо уловку. Снимок ранней сборки 0.16. Оформление окон с тех пор изменилось.",
+    "w": 400,
+    "h": 740
+  },
+  {
+    "file": "offers",
+    "group": "Переговоры",
+    "title": "Что предложит собеседник",
+    "body": "В подготовке переговоров теперь сразу видно, какой ответ соответствует начальному Интересу. У Гогеллвика Интерес 1, поэтому выделено «Нет». Раскройте список, чтобы заранее записать другой ответ для каждой из шести ступеней. Снимок ранней сборки 0.16. Оформление окон с тех пор изменилось.",
+    "w": 400,
+    "h": 740
+  },
+  {
+    "file": "art",
+    "group": "Переговоры",
+    "title": "Баннер до начала разговора",
+    "body": "Для встречи с Гогеллвиком Режиссёр примеряет «Хвойный лес». Кнопка «Выбрать» сохранит оформление в черновике. Игроки увидят его с началом переговоров. Снимок ранней сборки 0.16. Оформление окон с тех пор изменилось.",
+    "w": 400,
+    "h": 740
+  },
+  {
+    "file": "map",
+    "group": "Бой",
+    "title": "Семь атак на четыре цели",
+    "body": "В тестовом бою Щит получает три атаки, Искра и Тень — по одной, Стрела — две. Галочки над четырьмя жетонами показывают этот расклад ещё до броска. Счётчик 7/8 показывает, что один миньон пропускает атаку. Режиссёр может сразу бросить за весь отряд или щелчком по жетону добавить атакующего левой кнопкой и снять правой. Снимок ранней сборки 0.16. Оформление окон с тех пор изменилось.",
+    "w": 1600,
+    "h": 1000,
+    "box": [
+      530,
+      440,
+      530,
+      465
+    ]
+  },
+  {
+    "file": "villain",
+    "group": "Бой",
+    "title": "Действие злодея можно перечитать",
+    "body": "В открытом чате Режиссёр открывает текст действия по подчёркнутому названию «Увертюра». В примере видна выбранная цель — Скрипач. Просмотр не расходует ещё одно действие. Снимок ранней сборки 0.16. Оформление окон с тех пор изменилось.",
+    "w": 269,
+    "h": 85
+  },
+  {
+    "file": "victories",
+    "group": "Бой",
+    "title": "Награда всем героям",
+    "body": "По итогам тестового боя каждый герой получил две Победы. Значок кубка и строка под заголовком помогают отличить награду от сообщения об удалении шаблона. Снимок ранней сборки 0.16. Оформление окон с тех пор изменилось.",
+    "w": 269,
+    "h": 60
+  },
+  {
+    "file": "faith",
+    "group": "Бой",
+    "title": "Когда у союзника уже есть защита",
+    "body": "В тестовом примере «Вера — Наша Броня» дала на второй ступени 10 временной выносливости. После применения у самого героя стало 10, а союзник сохранил прежние 14. Для ручной поправки откройте лист карандашом. Снимок ранней сборки 0.16. Оформление окон с тех пор изменилось.",
+    "w": 1600,
+    "h": 1000,
+    "box": [
+      1238,
+      372,
+      315,
+      527
+    ]
+  },
+  {
+    "file": "damage",
+    "group": "Бой",
+    "title": "Кто получил урон",
+    "body": "Раньше одинаковые числа в разделе «Применено» нельзя было различить. После поправки Режиссёра к урону (+1) Искра и Тень получили по 5 урона, Щит получил 9, Стрела — 7. Теперь Режиссёр видит, какую строку исправить. Снимок ранней сборки 0.16. Оформление окон с тех пор изменилось.",
+    "w": 269,
+    "h": 574
+  },
+  {
+    "file": "burst",
+    "group": "Бой",
+    "title": "Вспышка вокруг маэстро",
+    "body": "В этом примере «Какофония» автоматически выбрала Розу. В списке одна цель. До броска её можно сменить. Снимок ранней сборки 0.16.",
+    "w": 1600,
+    "h": 1000
+  },
+  {
+    "file": "request",
+    "group": "Бой",
+    "title": "Запрос у Режиссёра",
+    "body": "При ручном подтверждении Режиссёр видит запрос о завершении хода под именем героя. Можно принять его или отклонить. Тестовый бой до обновления заголовков.",
+    "w": 1600,
+    "h": 1000,
+    "box": [
+      830,
+      50,
+      420,
+      340
+    ]
+  },
+  {
+    "file": "waiting",
+    "group": "Бой",
+    "title": "Игрок ждёт ответа",
+    "body": "На стороне игрока в том же бою панель показывает отправленный запрос. Ход ещё у героя. Тестовый бой до обновления заголовков.",
+    "w": 1600,
+    "h": 1000,
+    "box": [
+      830,
+      130,
+      420,
+      330
+    ]
+  },
+  {
+    "file": "move",
+    "group": "Бой",
+    "title": "Куда оттолкнуть противника",
+    "body": "После применения результата игрок видит цель и предварительный путь на сетке. Кнопка под сеткой подтверждает перемещение. Тестовый бой до обновления заголовков.",
+    "w": 1600,
+    "h": 1000,
+    "box": [
+      610,
+      180,
+      450,
+      700
+    ]
+  },
+  {
+    "file": "slide",
+    "group": "Бой",
+    "title": "Сдвиг с поворотом",
+    "body": "В панели Режиссёра выбран сдвиг. Цифры на сетке показывают порядок контрольных точек. Последнюю точку можно убрать до применения. Тестовый бой до обновления заголовков.",
+    "w": 1600,
+    "h": 1000,
+    "box": [
+      840,
+      100,
+      390,
+      800
+    ]
+  }
+], el=id=>document.getElementById(id);
+let n=0, full=false;
+const pad=i=>String(i).padStart(2,'0');
+function add(target,text,active,idx){
+ let b=document.createElement('button');b.textContent=text;b.setAttribute('aria-current',String(active));b.onclick=()=>openSlide(idx);target.append(b);return b
+}
+function draw(){
+ const r=data[n],rect=r.box && !full?r.box:[0,0,r.w,r.h];
+ el('screen').setAttribute('viewBox',rect.join(' '));
+ el('screen').setAttribute('aria-label',r.title);
+ el('shot').setAttribute('width',r.w);el('shot').setAttribute('height',r.h);
+ const src='png/'+r.file+'.png';
+ el('shot').setAttribute('href',src);
+ el('stage').style.setProperty('--preview-ratio',rect[3]/rect[2]);
+ const stage=el('stage').getBoundingClientRect();
+ const scale=Math.min(1.45,stage.width/rect[2],stage.height/rect[3]);
+ el('screen').style.width=Math.max(1,rect[2]*scale-2)+'px';el('screen').style.height=Math.max(1,rect[3]*scale-2)+'px';
+ el('frame').setAttribute('aria-label',r.box?'Переключить между фрагментом и всем экраном':'Открыть PNG в новой вкладке');
+ el('zoom').hidden=!r.box;el('zoom').textContent=full?'Крупнее':'Весь экран'; el('frame').setAttribute('aria-pressed',String(full));
+ el('raw').href=src;
+}
+function openSlide(i){
+ const home=i===-1;
+ const focusIntro=el('intro').contains(document.activeElement);
+ el('intro').hidden=!home;el('viewer').hidden=home;
+ el('heading').textContent=home?'Что нового':'Галерея';
+ const focusGroup=el('groups').contains(document.activeElement);
+ const focusList=el('list').contains(document.activeElement);
+ el('groups').replaceChildren();
+ add(el('groups'),'Что нового',home,-1);
+ for(const group of new Set(data.map(x=>x.group)))add(el('groups'),group,!home&&data[i%data.length].group===group,data.findIndex(x=>x.group===group));
+ window.scrollTo(0,0);
+ if(home){n=-1;if(focusGroup)el('groups').firstElementChild.focus({preventScroll:true});history.replaceState(null,'','#notes');return}
+ n=(i+data.length)%data.length;full=false;const r=data[n];
+ el('count').textContent=pad(n+1)+' / '+pad(data.length)+' · '+r.group;
+ el('title').textContent=r.title;el('caption').textContent=r.body;el('list').replaceChildren();
+
+ data.forEach((v,j)=>{if(v.group===r.group){const b=add(el('list'),v.title,j===n,j);const num=document.createElement('span');num.textContent=pad(j+1);b.prepend(num)}});
+ if(focusGroup)el('groups').querySelector('[aria-current=true]').focus({preventScroll:true});
+ if(focusList)el('list').querySelector('[aria-current=true]').focus({preventScroll:true});
+ if(focusIntro)el('heading').focus({preventScroll:true});
+ draw();history.replaceState(null,'','#'+r.file);
+}
+el('prev').onclick=()=>openSlide(n-1);el('next').onclick=()=>openSlide(n===data.length-1?-1:n+1);
+el('frame').onclick=el('zoom').onclick=()=>{if(!data[n].box)return el('raw').click();full=!full;draw()};
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==='ArrowRight'){e.preventDefault();el('next').click()}
+ if(e.key==='ArrowLeft'){e.preventDefault();openSlide(n===-1?data.length-1:n-1)}
+ if(e.key==='Escape'&&n>=0){full=false;draw()}
+});
+function route(){openSlide(data.findIndex(r=>r.file===location.hash.slice(1)))}
+window.addEventListener('hashchange',route);
+window.addEventListener('resize',()=>{if(n>=0)draw()});
+route();
+</script>
+</html>
